@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-kenbun-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiKenbun",
+  "ontologySha256": "999bbfb171806a31c40bf666df5e176ab7c8c59c8dd14d3db3444cd9a298a900",
+  "ontologyMetadataSha256": "32dace8d5459632032e73fdf45d0f9ab88a1add3114d2b796d4fcaa299e88be4",
+  "sdkTreeSha256": "612e0e581cbcf95db3accfb9bef90370a26f0d7d755efafad145b28be20260b6",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "2fb0b8fd52641919f3df48944d16718685d3acae3256d44257963e985a470a1a"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "71372c5c6bbd8c1084dfe4edb768c7b3231f7354dd7d4a5537fd8141091c04b8"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "aa5db4d7df18f4db45a9731664904695047a7e369d0a703117d36883c18c4cb0"
+    },
+    {
+      "path": "sdk/ontology/actions/admitBatch.ts",
+      "sha256": "bb736303c9556e350dceaeee0f78aa364accc66d7620ba231729d3fe2b90ec7a"
+    },
+    {
+      "path": "sdk/ontology/actions/captureEvidence.ts",
+      "sha256": "f70116e2fbe4168b4d4e2460215956f5412ce99a41555e7aab1622f9a53ed42b"
+    },
+    {
+      "path": "sdk/ontology/actions/checkDeduplication.ts",
+      "sha256": "3e0daab71c3a70dcfd396e5a8c2405d301568eef3749c2ba9316ae37b0d61f58"
+    },
+    {
+      "path": "sdk/ontology/actions/classifyFinding.ts",
+      "sha256": "433165ac9c7cfefd7c292a3844d9b7c23d6f0ca6df796c3a827a9c5ea16ec9ef"
+    },
+    {
+      "path": "sdk/ontology/actions/issueCredit.ts",
+      "sha256": "affebc066f2edbe8d6ab12df7f17399f11feacabd7ffd37262a711cc21de39f0"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "afbb2e730135cb4fe2b360d9dc07a4f6cfeacd894e81c5ca5af677e74599bdc1"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "c2b6356827d137376bb83d53aa56b9883476b2f3281d739389df416617bb68c1"
+    },
+    {
+      "path": "sdk/ontology/objects/CreditRecord.ts",
+      "sha256": "767d655aa363fe9c8efad70929bbb941784bd60da2fbf88662d8fd8e94c37bdf"
+    },
+    {
+      "path": "sdk/ontology/objects/DedupeRecord.ts",
+      "sha256": "2e6cb1e0db0db316237bb2c1b1cd5f6ccfbd8fc7de0ac64ca468a76dee8b2c20"
+    },
+    {
+      "path": "sdk/ontology/objects/Evidence.ts",
+      "sha256": "7713d1d96fdb5d4ed598e0f45c38834703099a1049cb7e7f503033a7240512fc"
+    },
+    {
+      "path": "sdk/ontology/objects/Finding.ts",
+      "sha256": "5c30f17151700ceed3995a2a6662d3900c725a8d7305ee052090e07f64fed2c9"
+    },
+    {
+      "path": "sdk/ontology/objects/IntakeBatch.ts",
+      "sha256": "71a704fdbae4f914093b43d74a6c036c9a222583b91932932e7f36bf5329167b"
+    },
+    {
+      "path": "sdk/ontology/objects/TriageDecision.ts",
+      "sha256": "6e405734b383cf3c78f4632b2af1acf7ec610259c6d476603c21597fc5e20e21"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

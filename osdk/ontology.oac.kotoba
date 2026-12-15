@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-kenbun
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.kenbunbugtriage.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-kenbun")
+  (:iri-base "https://itonami.cloud/ns/kenbun-bug-triage#")
+
+  (class :kenbun-bug-triage/Finding
+    (:extends [:kotoba/Resource])
+    (:implements [:kenbun-bug-triage/DomainGovernedArtifact])
+    (:primary-key :kenbun-bug-triage/findingId)
+    (:required [:kenbun-bug-triage/findingId :kenbun-bug-triage/title :kenbun-bug-triage/body :kenbun-bug-triage/reporterType :kenbun-bug-triage/submittedAt :kenbun-bug-triage/severityGuess :kenbun-bug-triage/batchId :kenbun-bug-triage/dedupeId :kenbun-bug-triage/creditId])
+    (:invariant "verdict must be exactly one of: admitted, rejected, undecidable; never collapse undecidable into the other two values")
+    (:meaning "Three-valued classification outcome for findings"))
+
+  (class :kenbun-bug-triage/Evidence
+    (:extends [:kotoba/Resource])
+    (:implements [:kenbun-bug-triage/DomainGovernedArtifact])
+    (:primary-key :kenbun-bug-triage/evidenceId)
+    (:required [:kenbun-bug-triage/evidenceId :kenbun-bug-triage/sourceFindingId :kenbun-bug-triage/reproductionSteps :kenbun-bug-triage/observedBehavior :kenbun-bug-triage/expectedBehavior :kenbun-bug-triage/isReproducible :kenbun-bug-triage/capturedAt :kenbun-bug-triage/findingId])
+    (:invariant "evidence is only sufficient if isReproducible is true and observedBehavior is non-empty")
+    (:meaning "Evaluation of whether evidence supports a finding's claim"))
+
+  (class :kenbun-bug-triage/TriageDecision
+    (:extends [:kotoba/Resource])
+    (:implements [:kenbun-bug-triage/DomainGovernedArtifact])
+    (:primary-key :kenbun-bug-triage/decisionId)
+    (:required [:kenbun-bug-triage/decisionId :kenbun-bug-triage/findingId :kenbun-bug-triage/verdict :kenbun-bug-triage/rationale :kenbun-bug-triage/decidedAt :kenbun-bug-triage/confidence])
+    (:invariant "reporterType is recorded but must never influence the admission verdict")
+    (:meaning "Tracking whether a finding was submitted by a human or an AI agent"))
+
+  (class :kenbun-bug-triage/IntakeBatch
+    (:extends [:kotoba/Resource])
+    (:implements [:kenbun-bug-triage/DomainGovernedArtifact])
+    (:primary-key :kenbun-bug-triage/batchId)
+    (:required [:kenbun-bug-triage/batchId :kenbun-bug-triage/admittedCount :kenbun-bug-triage/rejectedCount :kenbun-bug-triage/undecidableCount :kenbun-bug-triage/processedAt :kenbun-bug-triage/isComplete])
+    (:invariant "admittedCount + rejectedCount + undecidableCount must equal the total number of findings in the batch")
+    (:meaning "Ensuring batch counts are internally consistent"))
+
+  (class :kenbun-bug-triage/DedupeRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:kenbun-bug-triage/DomainGovernedArtifact])
+    (:primary-key :kenbun-bug-triage/dedupeId)
+    (:required [:kenbun-bug-triage/dedupeId :kenbun-bug-triage/candidateFindingId :kenbun-bug-triage/canonicalFindingId :kenbun-bug-triage/similarityScore :kenbun-bug-triage/isDuplicate :kenbun-bug-triage/checkedAt])
+    (:invariant "similarityScore must exceed a configured threshold AND both findings must reference the same component before marking as duplicate")
+    (:meaning "Preventing false deduplication of distinct findings"))
+
+  (class :kenbun-bug-triage/CreditRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:kenbun-bug-triage/DomainGovernedArtifact])
+    (:primary-key :kenbun-bug-triage/creditId)
+    (:required [:kenbun-bug-triage/creditId :kenbun-bug-triage/findingId :kenbun-bug-triage/reporterType :kenbun-bug-triage/creditAmount :kenbun-bug-triage/issuedAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "Record of credit or reward issued to a reporter for a finding that was admitted."))
+
+  (relation :kenbun-bug-triage/findingHasEvidence
+    (:from :kenbun-bug-triage/Finding)
+    (:to :kenbun-bug-triage/Evidence)
+    (:foreign-key :kenbun-bug-triage/findingId))
+
+  (relation :kenbun-bug-triage/findingHasDecision
+    (:from :kenbun-bug-triage/Finding)
+    (:to :kenbun-bug-triage/TriageDecision)
+    (:foreign-key :kenbun-bug-triage/findingId))
+
+  (relation :kenbun-bug-triage/intakeBatchContainsFinding
+    (:from :kenbun-bug-triage/IntakeBatch)
+    (:to :kenbun-bug-triage/Finding)
+    (:foreign-key :kenbun-bug-triage/batchId))
+
+  (relation :kenbun-bug-triage/dedupeLinksFindings
+    (:from :kenbun-bug-triage/DedupeRecord)
+    (:to :kenbun-bug-triage/Finding)
+    (:foreign-key :kenbun-bug-triage/dedupeId))
+
+  (relation :kenbun-bug-triage/creditForFinding
+    (:from :kenbun-bug-triage/CreditRecord)
+    (:to :kenbun-bug-triage/Finding)
+    (:foreign-key :kenbun-bug-triage/creditId))
+
+  (action :kenbun-bug-triage/admit-batch
+    (:target :kenbun-bug-triage/IntakeBatch)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Process an intake batch and return separate counts for admitted, rejected, and undecidable verdicts. Never returns a single boolean."))
+
+  (action :kenbun-bug-triage/classify-finding
+    (:target :kenbun-bug-triage/TriageDecision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Render a three-valued triage decision for a finding based on attached evidence sufficiency."))
+
+  (action :kenbun-bug-triage/check-deduplication
+    (:target :kenbun-bug-triage/DedupeRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Compare a finding against existing findings and record whether it is a duplicate."))
+
+  (action :kenbun-bug-triage/issue-credit
+    (:target :kenbun-bug-triage/CreditRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Issue credit to a reporter whose finding was admitted during triage."))
+
+  (action :kenbun-bug-triage/capture-evidence
+    (:target :kenbun-bug-triage/Evidence)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Attach a new evidence record to a finding with reproduction details."))
+
+)
