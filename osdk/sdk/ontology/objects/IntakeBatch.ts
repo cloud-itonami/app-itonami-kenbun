@@ -2,6 +2,8 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { Finding } from './Finding.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,36 +19,35 @@ import type {
 
 export namespace IntakeBatch {
   export type PropertyKeys =
-    | 'admittedCount'
-    | 'batchId'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isComplete'
-    | 'processedAt'
-    | 'rejectedCount'
-    | 'undecidableCount'
+    | 'ontologyVerificationState'
+    | 'reporterType'
+    | 'repositoryAnchorId'
+    | 'sourceSystem'
+    | 'submittedAt'
+    | 'totalFindings'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly batchFindings: Finding.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly findings: Finding.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AdmittedCount'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly admittedCount: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'BatchId'
-     */
-    readonly batchId: $PropType['string'];
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -59,6 +60,12 @@ export namespace IntakeBatch {
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -80,21 +87,39 @@ export namespace IntakeBatch {
     /**
      *   property status: active
      *
-     *   display name: 'ProcessedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly processedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RejectedCount'
+     *   display name: 'ReporterType'
      */
-    readonly rejectedCount: $PropType['integer'] | undefined;
+    readonly reporterType: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'UndecidableCount'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly undecidableCount: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SourceSystem'
+     */
+    readonly sourceSystem: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SubmittedAt'
+     */
+    readonly submittedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TotalFindings'
+     */
+    readonly totalFindings: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -128,17 +153,17 @@ export interface IntakeBatch extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'IntakeBatch';
-  primaryKeyApiName: 'batchId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: IntakeBatch.ObjectSet;
     props: IntakeBatch.Props;
     linksType: IntakeBatch.Links;
     strictProps: IntakeBatch.StrictProps;
-    requiredProps: 'batchId';
+    requiredProps: 'entityId';
     apiName: 'IntakeBatch';
-    description: 'A batch of findings submitted together for triage processing, tracking per-verdict counts.';
-    displayName: 'Intake Batch (受理バッチ)';
+    description: 'A batch of bug reports submitted by human or AI reporters awaiting triage classification.';
+    displayName: 'Intake Batch';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,30 +171,26 @@ export interface IntakeBatch extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      batchFindings: $ObjectMetadata.Link<Finding, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      findings: $ObjectMetadata.Link<Finding, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'batchId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AdmittedCount'
+       *   display name: 'CanonicalTargetId'
        */
-      admittedCount: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'BatchId'
-       */
-      batchId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -182,6 +203,12 @@ export interface IntakeBatch extends $ObjectTypeDefinition {
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,21 +230,39 @@ export interface IntakeBatch extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ProcessedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      processedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RejectedCount'
+       *   display name: 'ReporterType'
        */
-      rejectedCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      reporterType: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'UndecidableCount'
+       *   display name: 'RepositoryAnchorId'
        */
-      undecidableCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SourceSystem'
+       */
+      sourceSystem: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SubmittedAt'
+       */
+      submittedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TotalFindings'
+       */
+      totalFindings: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,7 +278,7 @@ export interface IntakeBatch extends $ObjectTypeDefinition {
     };
     rid: 'ri.IntakeBatch';
     status: 'ACTIVE';
-    titleProperty: 'batchId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -243,7 +288,7 @@ export const IntakeBatch = {
   type: 'object',
   apiName: 'IntakeBatch',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'batchId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.IntakeBatch',

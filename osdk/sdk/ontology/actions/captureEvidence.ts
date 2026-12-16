@@ -11,11 +11,23 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace captureEvidence {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     capturedAt: {
       displayName: 'CapturedAt';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'timestamp';
+    };
+    confidence: {
+      displayName: 'Confidence';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -29,8 +41,14 @@ export namespace captureEvidence {
       nullable: false;
       type: 'boolean';
     };
-    evidenceId: {
-      displayName: 'EvidenceId';
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    evidenceType: {
+      displayName: 'EvidenceType';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -41,46 +59,28 @@ export namespace captureEvidence {
       nullable: false;
       type: 'string';
     };
-    expectedBehavior: {
-      displayName: 'ExpectedBehavior';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
-    findingId: {
-      displayName: 'FindingId';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    isReproducible: {
-      displayName: 'IsReproducible';
+    isVerified: {
+      displayName: 'IsVerified';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'boolean';
     };
-    observedBehavior: {
-      displayName: 'ObservedBehavior';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    reproductionSteps: {
-      displayName: 'ReproductionSteps';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    sourceFindingId: {
-      displayName: 'SourceFindingId';
-      multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -98,32 +98,32 @@ export namespace captureEvidence {
   };
 
   /**
-   * Attach a new evidence record to a finding with reproduction details.
+   * Records new evidence material linked to a finding, computing a validation digest for integrity binding.
    */
   export interface Params {
-    readonly capturedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly capturedAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly confidence?: ActionParam.PrimitiveType<'double'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly evidenceId: ActionParam.PrimitiveType<'string'>;
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
+    readonly evidenceType: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly expectedBehavior?: ActionParam.PrimitiveType<'string'> | null;
-
-    readonly findingId?: ActionParam.PrimitiveType<'string'> | null;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isReproducible?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isVerified: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly observedBehavior: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly reproductionSteps: ActionParam.PrimitiveType<'string'>;
-
-    readonly sourceFindingId: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -133,7 +133,7 @@ export namespace captureEvidence {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Attach a new evidence record to a finding with reproduction details.
+     * Records new evidence material linked to a finding, computing a validation digest for integrity binding.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: captureEvidence.Params,
@@ -148,31 +148,31 @@ export namespace captureEvidence {
 }
 
 /**
- * Attach a new evidence record to a finding with reproduction details.
+ * Records new evidence material linked to a finding, computing a validation digest for integrity binding.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} [capturedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} capturedAt
+ * @param {ActionParam.PrimitiveType<"double">} [confidence]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} evidenceId
+ * @param {ActionParam.PrimitiveType<"string">} entityId
+ * @param {ActionParam.PrimitiveType<"string">} evidenceType
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} [expectedBehavior]
- * @param {ActionParam.PrimitiveType<"string">} [findingId]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isReproducible]
- * @param {ActionParam.PrimitiveType<"string">} observedBehavior
- * @param {ActionParam.PrimitiveType<"string">} reproductionSteps
- * @param {ActionParam.PrimitiveType<"string">} sourceFindingId
+ * @param {ActionParam.PrimitiveType<"boolean">} isVerified
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface captureEvidence extends ActionDefinition<captureEvidence.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'captureEvidence';
-    description: 'Attach a new evidence record to a finding with reproduction details.';
+    description: 'Records new evidence material linked to a finding, computing a validation digest for integrity binding.';
     displayName: 'Capture Evidence';
     modifiedEntities: {
       Evidence: {

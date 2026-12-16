@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace issueCredit {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -21,13 +27,7 @@ export namespace issueCredit {
       displayName: 'CreditAmount';
       multiplicity: false;
       nullable: false;
-      type: 'integer';
-    };
-    creditId: {
-      displayName: 'CreditId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
+      type: 'double';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -35,14 +35,14 @@ export namespace issueCredit {
       nullable: false;
       type: 'boolean';
     };
-    executionMode: {
-      displayName: 'ExecutionMode';
+    entityId: {
+      displayName: 'EntityId';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    findingId: {
-      displayName: 'FindingId';
+    executionMode: {
+      displayName: 'ExecutionMode';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -53,16 +53,34 @@ export namespace issueCredit {
       nullable: false;
       type: 'string';
     };
+    isRevoked: {
+      displayName: 'IsRevoked';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
     issuedAt: {
       displayName: 'IssuedAt';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'timestamp';
     };
-    reporterType: {
-      displayName: 'ReporterType';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    reporterId: {
+      displayName: 'ReporterId';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -80,26 +98,32 @@ export namespace issueCredit {
   };
 
   /**
-   * Issue credit to a reporter whose finding was admitted during triage.
+   * Issues reward credit to a reporter whose finding has been admitted through triage.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly creditAmount: ActionParam.PrimitiveType<'integer'>;
-
-    readonly creditId: ActionParam.PrimitiveType<'string'>;
+    readonly creditAmount: ActionParam.PrimitiveType<'double'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly executionMode: ActionParam.PrimitiveType<'string'>;
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
-    readonly findingId: ActionParam.PrimitiveType<'string'>;
+    readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly issuedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly isRevoked?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly reporterType: ActionParam.PrimitiveType<'string'>;
+    readonly issuedAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly reporterId: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +133,7 @@ export namespace issueCredit {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Issue credit to a reporter whose finding was admitted during triage.
+     * Issues reward credit to a reporter whose finding has been admitted through triage.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: issueCredit.Params,
@@ -124,28 +148,31 @@ export namespace issueCredit {
 }
 
 /**
- * Issue credit to a reporter whose finding was admitted during triage.
+ * Issues reward credit to a reporter whose finding has been admitted through triage.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"integer">} creditAmount
- * @param {ActionParam.PrimitiveType<"string">} creditId
+ * @param {ActionParam.PrimitiveType<"double">} creditAmount
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} findingId
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} [issuedAt]
- * @param {ActionParam.PrimitiveType<"string">} reporterType
+ * @param {ActionParam.PrimitiveType<"boolean">} [isRevoked]
+ * @param {ActionParam.PrimitiveType<"timestamp">} issuedAt
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} reporterId
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface issueCredit extends ActionDefinition<issueCredit.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'issueCredit';
-    description: 'Issue credit to a reporter whose finding was admitted during triage.';
+    description: 'Issues reward credit to a reporter whose finding has been admitted through triage.';
     displayName: 'Issue Credit';
     modifiedEntities: {
       CreditRecord: {

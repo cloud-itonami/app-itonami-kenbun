@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,77 +34,145 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-kenbun under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
 
-export const objFinding = defineObject({
-  apiName: "Finding",
-  displayName: "Finding (検分対象)",
-  pluralDisplayName: "Finding (検分対象)s",
-  description: "A submitted bug report or claim awaiting triage classification.",
-  primaryKeyPropertyApiName: "findingId",
-  titlePropertyApiName: "findingId",
+export const objIntakeBatch = defineObject({
+  apiName: "IntakeBatch",
+  displayName: "Intake Batch",
+  pluralDisplayName: "Intake Batchs",
+  description: "A batch of bug reports submitted by human or AI reporters awaiting triage classification.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    findingId: str(),
-    title: str(),
-    body: str(),
-    reporterType: str(),
+    entityId: str(),
     submittedAt: ts(),
-    severityGuess: str(),
-    batchId: str(),
-    dedupeId: str(),
-    creditId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    reporterType: str(),
+    sourceSystem: str(),
+    totalFindings: int(),
+    isComplete: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objFinding = defineObject({
+  apiName: "Finding",
+  displayName: "Finding",
+  pluralDisplayName: "Findings",
+  description: "An individual bug report or claim submitted for triage, which may be a genuine defect or an unverified assertion.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    title: str(),
+    description: str(),
+    severity: str(),
+    reproducibilityScore: dbl(),
+    submittedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -109,25 +180,25 @@ export const objFinding = defineObject({
 
 export const objEvidence = defineObject({
   apiName: "Evidence",
-  displayName: "Evidence (証拠)",
-  pluralDisplayName: "Evidence (証拠)s",
-  description: "Reproducible artifact or observation attached to a finding to support or refute the claim.",
-  primaryKeyPropertyApiName: "evidenceId",
-  titlePropertyApiName: "evidenceId",
+  displayName: "Evidence",
+  pluralDisplayName: "Evidences",
+  description: "Captured proof material that supports or refutes a finding's validity during triage.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    evidenceId: str(),
-    sourceFindingId: str(),
-    reproductionSteps: str(),
-    observedBehavior: str(),
-    expectedBehavior: str(),
-    isReproducible: bool(),
+    entityId: str(),
     capturedAt: ts(),
-    findingId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    evidenceType: str(),
+    isVerified: bool(),
+    confidence: dbl(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -135,47 +206,24 @@ export const objEvidence = defineObject({
 
 export const objTriageDecision = defineObject({
   apiName: "TriageDecision",
-  displayName: "Triage Decision (判定)",
-  pluralDisplayName: "Triage Decision (判定)s",
+  displayName: "Triage Decision",
+  pluralDisplayName: "Triage Decisions",
   description: "The three-valued classification outcome for a finding: admitted, rejected, or undecidable.",
-  primaryKeyPropertyApiName: "decisionId",
-  titlePropertyApiName: "decisionId",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    decisionId: str(),
-    findingId: str(),
+    entityId: str(),
     verdict: str(),
-    rationale: str(),
     decidedAt: ts(),
-    confidence: dbl(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objIntakeBatch = defineObject({
-  apiName: "IntakeBatch",
-  displayName: "Intake Batch (受理バッチ)",
-  pluralDisplayName: "Intake Batch (受理バッチ)s",
-  description: "A batch of findings submitted together for triage processing, tracking per-verdict counts.",
-  primaryKeyPropertyApiName: "batchId",
-  titlePropertyApiName: "batchId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    batchId: str(),
-    admittedCount: int(),
-    rejectedCount: int(),
-    undecidableCount: int(),
-    processedAt: ts(),
-    isComplete: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    rationale: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -183,23 +231,26 @@ export const objIntakeBatch = defineObject({
 
 export const objDedupeRecord = defineObject({
   apiName: "DedupeRecord",
-  displayName: "Dedupe Record (重複排除記録)",
-  pluralDisplayName: "Dedupe Record (重複排除記録)s",
-  description: "Record tracking whether a finding has been identified as a duplicate of a prior finding.",
-  primaryKeyPropertyApiName: "dedupeId",
-  titlePropertyApiName: "dedupeId",
+  displayName: "Deduplication Record",
+  pluralDisplayName: "Deduplication Records",
+  description: "A record tracking whether a finding has been identified as a duplicate of another finding.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    dedupeId: str(),
-    candidateFindingId: str(),
+    entityId: str(),
     canonicalFindingId: str(),
+    duplicateFindingId: str(),
     similarityScore: dbl(),
-    isDuplicate: bool(),
     checkedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isDuplicate: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -207,30 +258,65 @@ export const objDedupeRecord = defineObject({
 
 export const objCreditRecord = defineObject({
   apiName: "CreditRecord",
-  displayName: "Credit Record (報奨記録)",
-  pluralDisplayName: "Credit Record (報奨記録)s",
-  description: "Record of credit or reward issued to a reporter for a finding that was admitted.",
-  primaryKeyPropertyApiName: "creditId",
-  titlePropertyApiName: "creditId",
+  displayName: "Credit Record",
+  pluralDisplayName: "Credit Records",
+  description: "A record of reward or credit issued to a reporter whose finding was admitted through triage.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    creditId: str(),
-    findingId: str(),
-    reporterType: str(),
-    creditAmount: int(),
+    entityId: str(),
+    reporterId: str(),
+    creditAmount: dbl(),
     issuedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isRevoked: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkFindingHasEvidence = defineLink({
-  apiName: "findingHasEvidence",
+export const linkContainsFinding = defineLink({
+  apiName: "containsFinding",
   one: {
+    object: objIntakeBatch,
+    metadata: {
+      apiName: "findings",
+      displayName: "findings",
+      pluralDisplayName: "findings",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objFinding,
+    metadata: {
+      apiName: "intakeBatch",
+      displayName: "intakeBatch",
+      pluralDisplayName: "intakeBatch",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkSupportsFinding = defineLink({
+  apiName: "supportsFinding",
+  one: {
+    object: objEvidence,
+    metadata: {
+      apiName: "supportedFindings",
+      displayName: "supportedFindings",
+      pluralDisplayName: "supportedFindings",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
     object: objFinding,
     metadata: {
       apiName: "evidenceRecords",
@@ -239,21 +325,21 @@ export const linkFindingHasEvidence = defineLink({
       visibility: "NORMAL",
     },
   },
-  toMany: {
-    object: objEvidence,
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkResolvesFinding = defineLink({
+  apiName: "resolvesFinding",
+  one: {
+    object: objTriageDecision,
     metadata: {
-      apiName: "parentFinding",
-      displayName: "parentFinding",
-      pluralDisplayName: "parentFinding",
+      apiName: "resolvedFindings",
+      displayName: "resolvedFindings",
+      pluralDisplayName: "resolvedFindings",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "findingId",
-});
-
-export const linkFindingHasDecision = defineLink({
-  apiName: "findingHasDecision",
-  one: {
+  toMany: {
     object: objFinding,
     metadata: {
       apiName: "triageDecisions",
@@ -262,98 +348,131 @@ export const linkFindingHasDecision = defineLink({
       visibility: "NORMAL",
     },
   },
-  toMany: {
-    object: objTriageDecision,
-    metadata: {
-      apiName: "parentFinding",
-      displayName: "parentFinding",
-      pluralDisplayName: "parentFinding",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "findingId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkIntakeBatchContainsFinding = defineLink({
-  apiName: "intakeBatchContainsFinding",
-  one: {
-    object: objIntakeBatch,
-    metadata: {
-      apiName: "batchFindings",
-      displayName: "batchFindings",
-      pluralDisplayName: "batchFindings",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objFinding,
-    metadata: {
-      apiName: "parentBatch",
-      displayName: "parentBatch",
-      pluralDisplayName: "parentBatch",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "batchId",
-});
-
-export const linkDedupeLinksFindings = defineLink({
-  apiName: "dedupeLinksFindings",
+export const linkFlagsDuplicate = defineLink({
+  apiName: "flagsDuplicate",
   one: {
     object: objDedupeRecord,
     metadata: {
-      apiName: "linkedFindings",
-      displayName: "linkedFindings",
-      pluralDisplayName: "linkedFindings",
+      apiName: "flaggedFindings",
+      displayName: "flaggedFindings",
+      pluralDisplayName: "flaggedFindings",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objFinding,
     metadata: {
-      apiName: "parentDedupeRecord",
-      displayName: "parentDedupeRecord",
-      pluralDisplayName: "parentDedupeRecord",
+      apiName: "dedupeRecords",
+      displayName: "dedupeRecords",
+      pluralDisplayName: "dedupeRecords",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "dedupeId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkCreditForFinding = defineLink({
-  apiName: "creditForFinding",
+export const linkAwardsCredit = defineLink({
+  apiName: "awardsCredit",
   one: {
-    object: objCreditRecord,
+    object: objTriageDecision,
     metadata: {
-      apiName: "creditedFindings",
-      displayName: "creditedFindings",
-      pluralDisplayName: "creditedFindings",
+      apiName: "creditRecords",
+      displayName: "creditRecords",
+      pluralDisplayName: "creditRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objFinding,
+    object: objCreditRecord,
     metadata: {
-      apiName: "parentCreditRecord",
-      displayName: "parentCreditRecord",
-      pluralDisplayName: "parentCreditRecord",
+      apiName: "triageDecisions",
+      displayName: "triageDecisions",
+      pluralDisplayName: "triageDecisions",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "creditId",
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "kenbunBugTriageToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "kenbunBugTriageGovernedRecords",
+      displayName: "kenbunBugTriageGovernedRecords",
+      pluralDisplayName: "kenbunBugTriageGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objIntakeBatch,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "kenbunBugTriageToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "kenbunBugTriageDomainItems",
+      displayName: "kenbunBugTriageDomainItems",
+      pluralDisplayName: "kenbunBugTriageDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objIntakeBatch,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionAdmitBatch = defineCreateObjectAction({
   objectType: objIntakeBatch,
   apiName: "admit-batch",
   displayName: "Admit Batch",
-  description: "Process an intake batch and return separate counts for admitted, rejected, and undecidable verdicts. Never returns a single boolean.",
+  description: "Processes an intake batch and returns separate counts for admitted, rejected, and undecidable findings without collapsing them into a single boolean.",
   status: "active",
   parameterConfiguration: {
-    batchId: reqStr(),
-    admittedCount: reqInt(),
-    rejectedCount: reqInt(),
-    undecidableCount: reqInt(),
+    entityId: reqStr(),
+    submittedAt: reqTs(),
+    reporterType: reqStr(),
+    sourceSystem: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionCaptureEvidence = defineCreateObjectAction({
+  objectType: objEvidence,
+  apiName: "capture-evidence",
+  displayName: "Capture Evidence",
+  description: "Records new evidence material linked to a finding, computing a validation digest for integrity binding.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    capturedAt: reqTs(),
+    evidenceType: reqStr(),
+    isVerified: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -366,12 +485,12 @@ export const actionClassifyFinding = defineCreateObjectAction({
   objectType: objTriageDecision,
   apiName: "classify-finding",
   displayName: "Classify Finding",
-  description: "Render a three-valued triage decision for a finding based on attached evidence sufficiency.",
+  description: "Applies the three-valued triage logic to a finding, producing an admitted, rejected, or undecidable verdict based on evidence sufficiency.",
   status: "active",
   parameterConfiguration: {
-    decisionId: reqStr(),
-    findingId: reqStr(),
+    entityId: reqStr(),
     verdict: reqStr(),
+    decidedAt: reqTs(),
     rationale: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
@@ -385,12 +504,12 @@ export const actionCheckDeduplication = defineCreateObjectAction({
   objectType: objDedupeRecord,
   apiName: "check-deduplication",
   displayName: "Check Deduplication",
-  description: "Compare a finding against existing findings and record whether it is a duplicate.",
+  description: "Compares a finding against existing findings to detect duplicates and records the similarity assessment.",
   status: "active",
   parameterConfiguration: {
-    dedupeId: reqStr(),
-    candidateFindingId: reqStr(),
+    entityId: reqStr(),
     canonicalFindingId: reqStr(),
+    duplicateFindingId: reqStr(),
     similarityScore: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
@@ -404,32 +523,13 @@ export const actionIssueCredit = defineCreateObjectAction({
   objectType: objCreditRecord,
   apiName: "issue-credit",
   displayName: "Issue Credit",
-  description: "Issue credit to a reporter whose finding was admitted during triage.",
+  description: "Issues reward credit to a reporter whose finding has been admitted through triage.",
   status: "active",
   parameterConfiguration: {
-    creditId: reqStr(),
-    findingId: reqStr(),
-    reporterType: reqStr(),
-    creditAmount: reqInt(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionCaptureEvidence = defineCreateObjectAction({
-  objectType: objEvidence,
-  apiName: "capture-evidence",
-  displayName: "Capture Evidence",
-  description: "Attach a new evidence record to a finding with reproduction details.",
-  status: "active",
-  parameterConfiguration: {
-    evidenceId: reqStr(),
-    sourceFindingId: reqStr(),
-    reproductionSteps: reqStr(),
-    observedBehavior: reqStr(),
+    entityId: reqStr(),
+    reporterId: reqStr(),
+    creditAmount: reqDbl(),
+    issuedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

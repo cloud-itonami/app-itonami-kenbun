@@ -11,16 +11,16 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace checkDeduplication {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    candidateFindingId: {
-      displayName: 'CandidateFindingId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     canonicalFindingId: {
       displayName: 'CanonicalFindingId';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     checkedAt: {
@@ -35,8 +35,8 @@ export namespace checkDeduplication {
       nullable: false;
       type: 'timestamp';
     };
-    dedupeId: {
-      displayName: 'DedupeId';
+    duplicateFindingId: {
+      displayName: 'DuplicateFindingId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -46,6 +46,12 @@ export namespace checkDeduplication {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -64,6 +70,18 @@ export namespace checkDeduplication {
       multiplicity: false;
       nullable: true;
       type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     similarityScore: {
       displayName: 'SimilarityScore';
@@ -86,26 +104,32 @@ export namespace checkDeduplication {
   };
 
   /**
-   * Compare a finding against existing findings and record whether it is a duplicate.
+   * Compares a finding against existing findings to detect duplicates and records the similarity assessment.
    */
   export interface Params {
-    readonly candidateFindingId: ActionParam.PrimitiveType<'string'>;
-
     readonly canonicalFindingId: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly checkedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly dedupeId: ActionParam.PrimitiveType<'string'>;
+    readonly duplicateFindingId: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
     readonly isDuplicate?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly similarityScore: ActionParam.PrimitiveType<'double'>;
 
@@ -117,7 +141,7 @@ export namespace checkDeduplication {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Compare a finding against existing findings and record whether it is a duplicate.
+     * Compares a finding against existing findings to detect duplicates and records the similarity assessment.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: checkDeduplication.Params,
@@ -132,21 +156,24 @@ export namespace checkDeduplication {
 }
 
 /**
- * Compare a finding against existing findings and record whether it is a duplicate.
+ * Compares a finding against existing findings to detect duplicates and records the similarity assessment.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} candidateFindingId
  * @param {ActionParam.PrimitiveType<"string">} canonicalFindingId
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [checkedAt]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} dedupeId
+ * @param {ActionParam.PrimitiveType<"string">} duplicateFindingId
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isDuplicate]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"double">} similarityScore
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -154,7 +181,7 @@ export namespace checkDeduplication {
 export interface checkDeduplication extends ActionDefinition<checkDeduplication.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'checkDeduplication';
-    description: 'Compare a finding against existing findings and record whether it is a duplicate.';
+    description: 'Compares a finding against existing findings to detect duplicates and records the similarity assessment.';
     displayName: 'Check Deduplication';
     modifiedEntities: {
       DedupeRecord: {

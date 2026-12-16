@@ -11,11 +11,11 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace classifyFinding {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    confidence: {
-      displayName: 'Confidence';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'double';
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -26,14 +26,8 @@ export namespace classifyFinding {
     decidedAt: {
       displayName: 'DecidedAt';
       multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    decisionId: {
-      displayName: 'DecisionId';
-      multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'timestamp';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -41,14 +35,14 @@ export namespace classifyFinding {
       nullable: false;
       type: 'boolean';
     };
-    executionMode: {
-      displayName: 'ExecutionMode';
+    entityId: {
+      displayName: 'EntityId';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    findingId: {
-      displayName: 'FindingId';
+    executionMode: {
+      displayName: 'ExecutionMode';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -59,10 +53,22 @@ export namespace classifyFinding {
       nullable: false;
       type: 'string';
     };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     rationale: {
       displayName: 'Rationale';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -86,26 +92,28 @@ export namespace classifyFinding {
   };
 
   /**
-   * Render a three-valued triage decision for a finding based on attached evidence sufficiency.
+   * Applies the three-valued triage logic to a finding, producing an admitted, rejected, or undecidable verdict based on evidence sufficiency.
    */
   export interface Params {
-    readonly confidence?: ActionParam.PrimitiveType<'double'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly decidedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
-
-    readonly decisionId: ActionParam.PrimitiveType<'string'>;
+    readonly decidedAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly executionMode: ActionParam.PrimitiveType<'string'>;
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
-    readonly findingId: ActionParam.PrimitiveType<'string'>;
+    readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly rationale: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +125,7 @@ export namespace classifyFinding {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Render a three-valued triage decision for a finding based on attached evidence sufficiency.
+     * Applies the three-valued triage logic to a finding, producing an admitted, rejected, or undecidable verdict based on evidence sufficiency.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: classifyFinding.Params,
@@ -132,21 +140,22 @@ export namespace classifyFinding {
 }
 
 /**
- * Render a three-valued triage decision for a finding based on attached evidence sufficiency.
+ * Applies the three-valued triage logic to a finding, producing an admitted, rejected, or undecidable verdict based on evidence sufficiency.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"double">} [confidence]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"timestamp">} [decidedAt]
- * @param {ActionParam.PrimitiveType<"string">} decisionId
+ * @param {ActionParam.PrimitiveType<"timestamp">} decidedAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} findingId
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} rationale
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  * @param {ActionParam.PrimitiveType<"string">} verdict
@@ -154,7 +163,7 @@ export namespace classifyFinding {
 export interface classifyFinding extends ActionDefinition<classifyFinding.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'classifyFinding';
-    description: 'Render a three-valued triage decision for a finding based on attached evidence sufficiency.';
+    description: 'Applies the three-valued triage logic to a finding, producing an admitted, rejected, or undecidable verdict based on evidence sufficiency.';
     displayName: 'Classify Finding';
     modifiedEntities: {
       TriageDecision: {

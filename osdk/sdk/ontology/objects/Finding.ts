@@ -1,11 +1,10 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { IntakeBatch } from './IntakeBatch.js';
 import type { Evidence } from './Evidence.js';
 import type { TriageDecision } from './TriageDecision.js';
-import type { IntakeBatch } from './IntakeBatch.js';
 import type { DedupeRecord } from './DedupeRecord.js';
-import type { CreditRecord } from './CreditRecord.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -21,43 +20,36 @@ import type {
 
 export namespace Finding {
   export type PropertyKeys =
-    | 'batchId'
-    | 'body'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'creditId'
-    | 'dedupeId'
+    | 'description'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
-    | 'findingId'
     | 'governanceStatus'
-    | 'reporterType'
-    | 'severityGuess'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'reproducibilityScore'
+    | 'severity'
     | 'submittedAt'
     | 'title'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly evidenceRecords: Evidence.ObjectSet;
-    readonly parentBatch: $SingleLinkAccessor<IntakeBatch>;
-    readonly parentCreditRecord: $SingleLinkAccessor<CreditRecord>;
-    readonly parentDedupeRecord: $SingleLinkAccessor<DedupeRecord>;
-    readonly triageDecisions: TriageDecision.ObjectSet;
+    readonly dedupeRecords: $SingleLinkAccessor<DedupeRecord>;
+    readonly evidenceRecords: $SingleLinkAccessor<Evidence>;
+    readonly intakeBatch: $SingleLinkAccessor<IntakeBatch>;
+    readonly triageDecisions: $SingleLinkAccessor<TriageDecision>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BatchId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly batchId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Body'
-     */
-    readonly body: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -67,15 +59,9 @@ export namespace Finding {
     /**
      *   property status: active
      *
-     *   display name: 'CreditId'
+     *   display name: 'Description'
      */
-    readonly creditId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DedupeId'
-     */
-    readonly dedupeId: $PropType['string'] | undefined;
+    readonly description: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -85,15 +71,15 @@ export namespace Finding {
     /**
      *   property status: active
      *
-     *   display name: 'ExecutionMode'
+     *   display name: 'EntityId'
      */
-    readonly executionMode: $PropType['string'] | undefined;
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'FindingId'
+     *   display name: 'ExecutionMode'
      */
-    readonly findingId: $PropType['string'];
+    readonly executionMode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -103,15 +89,27 @@ export namespace Finding {
     /**
      *   property status: active
      *
-     *   display name: 'ReporterType'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly reporterType: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SeverityGuess'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly severityGuess: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ReproducibilityScore'
+     */
+    readonly reproducibilityScore: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Severity'
+     */
+    readonly severity: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -157,17 +155,17 @@ export interface Finding extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'Finding';
-  primaryKeyApiName: 'findingId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: Finding.ObjectSet;
     props: Finding.Props;
     linksType: Finding.Links;
     strictProps: Finding.StrictProps;
-    requiredProps: 'findingId';
+    requiredProps: 'entityId';
     apiName: 'Finding';
-    description: 'A submitted bug report or claim awaiting triage classification.';
-    displayName: 'Finding (検分対象)';
+    description: 'An individual bug report or claim submitted for triage, which may be a genuine defect or an unverified assertion.';
+    displayName: 'Finding';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -175,34 +173,27 @@ export interface Finding extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      evidenceRecords: $ObjectMetadata.Link<Evidence, true>;
-      parentBatch: $ObjectMetadata.Link<IntakeBatch, false>;
-      parentCreditRecord: $ObjectMetadata.Link<CreditRecord, false>;
-      parentDedupeRecord: $ObjectMetadata.Link<DedupeRecord, false>;
-      triageDecisions: $ObjectMetadata.Link<TriageDecision, true>;
+      dedupeRecords: $ObjectMetadata.Link<DedupeRecord, false>;
+      evidenceRecords: $ObjectMetadata.Link<Evidence, false>;
+      intakeBatch: $ObjectMetadata.Link<IntakeBatch, false>;
+      triageDecisions: $ObjectMetadata.Link<TriageDecision, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'findingId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BatchId'
+       *   display name: 'CanonicalTargetId'
        */
-      batchId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Body'
-       */
-      body: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -212,15 +203,9 @@ export interface Finding extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CreditId'
+       *   display name: 'Description'
        */
-      creditId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DedupeId'
-       */
-      dedupeId: $PropertyDef<'string', 'nullable', 'single'>;
+      description: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,15 +215,15 @@ export interface Finding extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ExecutionMode'
+       *   display name: 'EntityId'
        */
-      executionMode: $PropertyDef<'string', 'nullable', 'single'>;
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'FindingId'
+       *   display name: 'ExecutionMode'
        */
-      findingId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      executionMode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -248,15 +233,27 @@ export interface Finding extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ReporterType'
+       *   display name: 'OntologyVerificationState'
        */
-      reporterType: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SeverityGuess'
+       *   display name: 'RepositoryAnchorId'
        */
-      severityGuess: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ReproducibilityScore'
+       */
+      reproducibilityScore: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Severity'
+       */
+      severity: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -284,7 +281,7 @@ export interface Finding extends $ObjectTypeDefinition {
     };
     rid: 'ri.Finding';
     status: 'ACTIVE';
-    titleProperty: 'findingId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -294,7 +291,7 @@ export const Finding = {
   type: 'object',
   apiName: 'Finding',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'findingId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.Finding',

@@ -11,16 +11,10 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace admitBatch {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    admittedCount: {
-      displayName: 'AdmittedCount';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
-      type: 'integer';
-    };
-    batchId: {
-      displayName: 'BatchId';
-      multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -34,6 +28,12 @@ export namespace admitBatch {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -53,22 +53,40 @@ export namespace admitBatch {
       nullable: true;
       type: 'boolean';
     };
-    processedAt: {
-      displayName: 'ProcessedAt';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
+      type: 'string';
+    };
+    reporterType: {
+      displayName: 'ReporterType';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    sourceSystem: {
+      displayName: 'SourceSystem';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    submittedAt: {
+      displayName: 'SubmittedAt';
+      multiplicity: false;
+      nullable: false;
       type: 'timestamp';
     };
-    rejectedCount: {
-      displayName: 'RejectedCount';
+    totalFindings: {
+      displayName: 'TotalFindings';
       multiplicity: false;
-      nullable: false;
-      type: 'integer';
-    };
-    undecidableCount: {
-      displayName: 'UndecidableCount';
-      multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'integer';
     };
     updatedAt: {
@@ -86,16 +104,16 @@ export namespace admitBatch {
   };
 
   /**
-   * Process an intake batch and return separate counts for admitted, rejected, and undecidable verdicts. Never returns a single boolean.
+   * Processes an intake batch and returns separate counts for admitted, rejected, and undecidable findings without collapsing them into a single boolean.
    */
   export interface Params {
-    readonly admittedCount: ActionParam.PrimitiveType<'integer'>;
-
-    readonly batchId: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
@@ -103,11 +121,17 @@ export namespace admitBatch {
 
     readonly isComplete?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly processedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly rejectedCount: ActionParam.PrimitiveType<'integer'>;
+    readonly reporterType: ActionParam.PrimitiveType<'string'>;
 
-    readonly undecidableCount: ActionParam.PrimitiveType<'integer'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly sourceSystem: ActionParam.PrimitiveType<'string'>;
+
+    readonly submittedAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly totalFindings?: ActionParam.PrimitiveType<'integer'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace admitBatch {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Process an intake batch and return separate counts for admitted, rejected, and undecidable verdicts. Never returns a single boolean.
+     * Processes an intake batch and returns separate counts for admitted, rejected, and undecidable findings without collapsing them into a single boolean.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: admitBatch.Params,
@@ -132,29 +156,32 @@ export namespace admitBatch {
 }
 
 /**
- * Process an intake batch and return separate counts for admitted, rejected, and undecidable verdicts. Never returns a single boolean.
+ * Processes an intake batch and returns separate counts for admitted, rejected, and undecidable findings without collapsing them into a single boolean.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"integer">} admittedCount
- * @param {ActionParam.PrimitiveType<"string">} batchId
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isComplete]
- * @param {ActionParam.PrimitiveType<"timestamp">} [processedAt]
- * @param {ActionParam.PrimitiveType<"integer">} rejectedCount
- * @param {ActionParam.PrimitiveType<"integer">} undecidableCount
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} reporterType
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} sourceSystem
+ * @param {ActionParam.PrimitiveType<"timestamp">} submittedAt
+ * @param {ActionParam.PrimitiveType<"integer">} [totalFindings]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface admitBatch extends ActionDefinition<admitBatch.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'admitBatch';
-    description: 'Process an intake batch and return separate counts for admitted, rejected, and undecidable verdicts. Never returns a single boolean.';
+    description: 'Processes an intake batch and returns separate counts for admitted, rejected, and undecidable findings without collapsing them into a single boolean.';
     displayName: 'Admit Batch';
     modifiedEntities: {
       IntakeBatch: {
