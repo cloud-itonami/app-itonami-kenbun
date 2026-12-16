@@ -17,32 +17,44 @@ import type {
 
 export namespace Evidence {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'capturedAt'
+    | 'confidence'
     | 'createdAt'
     | 'egressPermitted'
-    | 'evidenceId'
+    | 'entityId'
+    | 'evidenceType'
     | 'executionMode'
-    | 'expectedBehavior'
-    | 'findingId'
     | 'governanceStatus'
-    | 'isReproducible'
-    | 'observedBehavior'
-    | 'reproductionSteps'
-    | 'sourceFindingId'
+    | 'isVerified'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly parentFinding: $SingleLinkAccessor<Finding>;
+    readonly supportedFindings: Finding.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CapturedAt'
      */
     readonly capturedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Confidence'
+     */
+    readonly confidence: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -58,9 +70,15 @@ export namespace Evidence {
     /**
      *   property status: active
      *
-     *   display name: 'EvidenceId'
+     *   display name: 'EntityId'
      */
-    readonly evidenceId: $PropType['string'];
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
+     *   display name: 'EvidenceType'
+     */
+    readonly evidenceType: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -70,45 +88,27 @@ export namespace Evidence {
     /**
      *   property status: active
      *
-     *   display name: 'ExpectedBehavior'
-     */
-    readonly expectedBehavior: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'FindingId'
-     */
-    readonly findingId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsReproducible'
+     *   display name: 'IsVerified'
      */
-    readonly isReproducible: $PropType['boolean'] | undefined;
+    readonly isVerified: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ObservedBehavior'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly observedBehavior: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReproductionSteps'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly reproductionSteps: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'SourceFindingId'
-     */
-    readonly sourceFindingId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -142,17 +142,17 @@ export interface Evidence extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'Evidence';
-  primaryKeyApiName: 'evidenceId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: Evidence.ObjectSet;
     props: Evidence.Props;
     linksType: Evidence.Links;
     strictProps: Evidence.StrictProps;
-    requiredProps: 'evidenceId';
+    requiredProps: 'entityId';
     apiName: 'Evidence';
-    description: 'Reproducible artifact or observation attached to a finding to support or refute the claim.';
-    displayName: 'Evidence (証拠)';
+    description: "Captured proof material that supports or refutes a finding's validity during triage.";
+    displayName: 'Evidence';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -160,24 +160,36 @@ export interface Evidence extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      parentFinding: $ObjectMetadata.Link<Finding, false>;
+      supportedFindings: $ObjectMetadata.Link<Finding, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'evidenceId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CapturedAt'
        */
       capturedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Confidence'
+       */
+      confidence: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -193,9 +205,15 @@ export interface Evidence extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EvidenceId'
+       *   display name: 'EntityId'
        */
-      evidenceId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EvidenceType'
+       */
+      evidenceType: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -205,45 +223,27 @@ export interface Evidence extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ExpectedBehavior'
-       */
-      expectedBehavior: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'FindingId'
-       */
-      findingId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsReproducible'
+       *   display name: 'IsVerified'
        */
-      isReproducible: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ObservedBehavior'
+       *   display name: 'OntologyVerificationState'
        */
-      observedBehavior: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReproductionSteps'
+       *   display name: 'RepositoryAnchorId'
        */
-      reproductionSteps: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'SourceFindingId'
-       */
-      sourceFindingId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -259,7 +259,7 @@ export interface Evidence extends $ObjectTypeDefinition {
     };
     rid: 'ri.Evidence';
     status: 'ACTIVE';
-    titleProperty: 'evidenceId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -269,7 +269,7 @@ export const Evidence = {
   type: 'object',
   apiName: 'Evidence',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'evidenceId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.Evidence',

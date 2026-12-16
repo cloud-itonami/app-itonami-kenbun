@@ -1,0 +1,24 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-kenbun
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.kenbunbugtriage.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-kenbun")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 2)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 24557)
+    (:md/sha256 "ccbab4b173e0761f732aa978e08323a47ae78c32f9cd2a2fe04dc0658955e81c"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "SECURITY.md")
+    (:md/role :doc)
+    (:md/bytes 1793)
+    (:md/sha256 "c68f9c1bb50cc3182f4624a48867ac3e95670f64326191140cbf9117929a9f90"))
+
+)

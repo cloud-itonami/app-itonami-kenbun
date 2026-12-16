@@ -2,7 +2,7 @@
   "actionTypes": {
     "admit-batch": {
       "apiName": "admit-batch",
-      "description": "Process an intake batch and return separate counts for admitted, rejected, and undecidable verdicts. Never returns a single boolean.",
+      "description": "Processes an intake batch and returns separate counts for admitted, rejected, and undecidable findings without collapsing them into a single boolean.",
       "displayName": "Admit Batch",
       "operations": [
         {
@@ -11,22 +11,13 @@
         }
       ],
       "parameters": {
-        "admittedCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "AdmittedCount",
-          "required": true,
-          "typeClasses": []
-        },
-        "batchId": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "BatchId",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -44,6 +35,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -118,31 +118,58 @@
           "required": false,
           "typeClasses": []
         },
-        "processedAt": {
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "reporterType": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ReporterType",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sourceSystem": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SourceSystem",
+          "required": true,
+          "typeClasses": []
+        },
+        "submittedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "ProcessedAt",
+          "displayName": "SubmittedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "totalFindings": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "TotalFindings",
           "required": false,
-          "typeClasses": []
-        },
-        "rejectedCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "RejectedCount",
-          "required": true,
-          "typeClasses": []
-        },
-        "undecidableCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "UndecidableCount",
-          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -169,7 +196,7 @@
     },
     "capture-evidence": {
       "apiName": "capture-evidence",
-      "description": "Attach a new evidence record to a finding with reproduction details.",
+      "description": "Records new evidence material linked to a finding, computing a validation digest for integrity binding.",
       "displayName": "Capture Evidence",
       "operations": [
         {
@@ -178,12 +205,30 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "capturedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "CapturedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "confidence": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "Confidence",
           "required": false,
           "typeClasses": []
         },
@@ -205,12 +250,21 @@
           "required": true,
           "typeClasses": []
         },
-        "evidenceId": {
+        "entityId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "EvidenceId",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "evidenceType": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EvidenceType",
           "required": true,
           "typeClasses": []
         },
@@ -240,24 +294,6 @@
               }
             }
           }
-        },
-        "expectedBehavior": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExpectedBehavior",
-          "required": false,
-          "typeClasses": []
-        },
-        "findingId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "FindingId",
-          "required": false,
-          "typeClasses": []
         },
         "governanceStatus": {
           "dataType": {
@@ -294,40 +330,31 @@
             }
           }
         },
-        "isReproducible": {
+        "isVerified": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsReproducible",
+          "displayName": "IsVerified",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "observedBehavior": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ObservedBehavior",
-          "required": true,
-          "typeClasses": []
-        },
-        "reproductionSteps": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ReproductionSteps",
-          "required": true,
-          "typeClasses": []
-        },
-        "sourceFindingId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "SourceFindingId",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -354,7 +381,7 @@
     },
     "check-deduplication": {
       "apiName": "check-deduplication",
-      "description": "Compare a finding against existing findings and record whether it is a duplicate.",
+      "description": "Compares a finding against existing findings to detect duplicates and records the similarity assessment.",
       "displayName": "Check Deduplication",
       "operations": [
         {
@@ -363,15 +390,6 @@
         }
       ],
       "parameters": {
-        "candidateFindingId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "CandidateFindingId",
-          "required": true,
-          "typeClasses": []
-        },
         "canonicalFindingId": {
           "dataType": {
             "type": "string"
@@ -379,6 +397,15 @@
           "description": "",
           "displayName": "CanonicalFindingId",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "checkedAt": {
@@ -399,12 +426,12 @@
           "required": true,
           "typeClasses": []
         },
-        "dedupeId": {
+        "duplicateFindingId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "DedupeId",
+          "displayName": "DuplicateFindingId",
           "required": true,
           "typeClasses": []
         },
@@ -414,6 +441,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -488,6 +524,24 @@
           "required": false,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
         "similarityScore": {
           "dataType": {
             "type": "double"
@@ -521,7 +575,7 @@
     },
     "classify-finding": {
       "apiName": "classify-finding",
-      "description": "Render a three-valued triage decision for a finding based on attached evidence sufficiency.",
+      "description": "Applies the three-valued triage logic to a finding, producing an admitted, rejected, or undecidable verdict based on evidence sufficiency.",
       "displayName": "Classify Finding",
       "operations": [
         {
@@ -530,12 +584,12 @@
         }
       ],
       "parameters": {
-        "confidence": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "Confidence",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -554,15 +608,6 @@
           },
           "description": "",
           "displayName": "DecidedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "decisionId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DecisionId",
           "required": true,
           "typeClasses": []
         },
@@ -572,6 +617,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -601,15 +655,6 @@
               }
             }
           }
-        },
-        "findingId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "FindingId",
-          "required": true,
-          "typeClasses": []
         },
         "governanceStatus": {
           "dataType": {
@@ -646,6 +691,15 @@
             }
           }
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
         "rationale": {
           "dataType": {
             "type": "string"
@@ -653,6 +707,15 @@
           "description": "",
           "displayName": "Rationale",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -688,7 +751,7 @@
     },
     "issue-credit": {
       "apiName": "issue-credit",
-      "description": "Issue credit to a reporter whose finding was admitted during triage.",
+      "description": "Issues reward credit to a reporter whose finding has been admitted through triage.",
       "displayName": "Issue Credit",
       "operations": [
         {
@@ -697,6 +760,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -708,19 +780,10 @@
         },
         "creditAmount": {
           "dataType": {
-            "type": "integer"
+            "type": "double"
           },
           "description": "",
           "displayName": "CreditAmount",
-          "required": true,
-          "typeClasses": []
-        },
-        "creditId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "CreditId",
           "required": true,
           "typeClasses": []
         },
@@ -730,6 +793,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -759,15 +831,6 @@
               }
             }
           }
-        },
-        "findingId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "FindingId",
-          "required": true,
-          "typeClasses": []
         },
         "governanceStatus": {
           "dataType": {
@@ -804,22 +867,49 @@
             }
           }
         },
+        "isRevoked": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsRevoked",
+          "required": false,
+          "typeClasses": []
+        },
         "issuedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "IssuedAt",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
-        "reporterType": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ReporterType",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "reporterId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ReporterId",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -847,117 +937,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-kenbun under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "CreditRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -966,11 +1048,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "creditedFindings",
-          "cardinality": "MANY",
-          "displayName": "creditedFindings",
-          "linkTypeRid": "ri.CreditRecord.credit-for-finding.Finding",
-          "objectTypeApiName": "Finding",
+          "apiName": "triageDecisions",
+          "cardinality": "ONE",
+          "displayName": "triageDecisions",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.TriageDecision.awards-credit.CreditRecord",
+          "objectTypeApiName": "TriageDecision",
           "status": "ACTIVE"
         }
       ],
@@ -978,16 +1061,28 @@
         "aliases": [],
         "apiName": "CreditRecord",
         "datasources": [],
-        "description": "Record of credit or reward issued to a reporter for a finding that was admitted.",
-        "displayName": "Credit Record (報奨記録)",
+        "description": "A record of reward or credit issued to a reporter whose finding was admitted through triage.",
+        "displayName": "Credit Record",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "creditId",
+        "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CreditRecord.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1002,22 +1097,10 @@
           },
           "creditAmount": {
             "dataType": {
-              "type": "integer"
+              "type": "double"
             },
             "displayName": "CreditAmount",
             "rid": "ri.CreditRecord.creditAmount",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "creditId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "CreditId",
-            "rid": "ri.CreditRecord.creditId",
             "status": {
               "type": "active"
             },
@@ -1036,24 +1119,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "executionMode": {
+          "entityId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ExecutionMode",
-            "rid": "ri.CreditRecord.executionMode",
+            "displayName": "EntityId",
+            "rid": "ri.CreditRecord.entityId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "findingId": {
+          "executionMode": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "FindingId",
-            "rid": "ri.CreditRecord.findingId",
+            "displayName": "ExecutionMode",
+            "rid": "ri.CreditRecord.executionMode",
             "status": {
               "type": "active"
             },
@@ -1072,6 +1155,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "isRevoked": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsRevoked",
+            "rid": "ri.CreditRecord.isRevoked",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "issuedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1084,12 +1179,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "reporterType": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ReporterType",
-            "rid": "ri.CreditRecord.reporterType",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CreditRecord.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "reporterId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ReporterId",
+            "rid": "ri.CreditRecord.reporterId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CreditRecord.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1123,14 +1242,14 @@
         },
         "rid": "ri.CreditRecord",
         "status": "ACTIVE",
-        "titleProperty": "creditId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "DedupeRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1139,10 +1258,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "linkedFindings",
+          "apiName": "flaggedFindings",
           "cardinality": "MANY",
-          "displayName": "linkedFindings",
-          "linkTypeRid": "ri.DedupeRecord.dedupe-links-findings.Finding",
+          "displayName": "flaggedFindings",
+          "linkTypeRid": "ri.DedupeRecord.flags-duplicate.Finding",
           "objectTypeApiName": "Finding",
           "status": "ACTIVE"
         }
@@ -1151,34 +1270,34 @@
         "aliases": [],
         "apiName": "DedupeRecord",
         "datasources": [],
-        "description": "Record tracking whether a finding has been identified as a duplicate of a prior finding.",
-        "displayName": "Dedupe Record (重複排除記録)",
+        "description": "A record tracking whether a finding has been identified as a duplicate of another finding.",
+        "displayName": "Deduplication Record",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "dedupeId",
+        "primaryKey": "entityId",
         "properties": {
-          "candidateFindingId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "CandidateFindingId",
-            "rid": "ri.DedupeRecord.candidateFindingId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "canonicalFindingId": {
             "dataType": {
               "type": "string"
             },
             "displayName": "CanonicalFindingId",
             "rid": "ri.DedupeRecord.canonicalFindingId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.DedupeRecord.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1209,12 +1328,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "dedupeId": {
+          "duplicateFindingId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "DedupeId",
-            "rid": "ri.DedupeRecord.dedupeId",
+            "displayName": "DuplicateFindingId",
+            "rid": "ri.DedupeRecord.duplicateFindingId",
             "status": {
               "type": "active"
             },
@@ -1227,6 +1346,18 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.DedupeRecord.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.DedupeRecord.entityId",
             "status": {
               "type": "active"
             },
@@ -1263,6 +1394,30 @@
             },
             "displayName": "IsDuplicate",
             "rid": "ri.DedupeRecord.isDuplicate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.DedupeRecord.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.DedupeRecord.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1308,14 +1463,14 @@
         },
         "rid": "ri.DedupeRecord",
         "status": "ACTIVE",
-        "titleProperty": "dedupeId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "Evidence": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1324,11 +1479,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "parentFinding",
-          "cardinality": "ONE",
-          "displayName": "parentFinding",
-          "foreignKeyPropertyApiName": "findingId",
-          "linkTypeRid": "ri.Finding.finding-has-evidence.Evidence",
+          "apiName": "supportedFindings",
+          "cardinality": "MANY",
+          "displayName": "supportedFindings",
+          "linkTypeRid": "ri.Evidence.supports-finding.Finding",
           "objectTypeApiName": "Finding",
           "status": "ACTIVE"
         }
@@ -1337,22 +1491,46 @@
         "aliases": [],
         "apiName": "Evidence",
         "datasources": [],
-        "description": "Reproducible artifact or observation attached to a finding to support or refute the claim.",
-        "displayName": "Evidence (証拠)",
+        "description": "Captured proof material that supports or refutes a finding's validity during triage.",
+        "displayName": "Evidence",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "evidenceId",
+        "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Evidence.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "capturedAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CapturedAt",
             "rid": "ri.Evidence.capturedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "confidence": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "Confidence",
+            "rid": "ri.Evidence.confidence",
             "status": {
               "type": "active"
             },
@@ -1383,12 +1561,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "evidenceId": {
+          "entityId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "EvidenceId",
-            "rid": "ri.Evidence.evidenceId",
+            "displayName": "EntityId",
+            "rid": "ri.Evidence.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "evidenceType": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EvidenceType",
+            "rid": "ri.Evidence.evidenceType",
             "status": {
               "type": "active"
             },
@@ -1407,30 +1597,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "expectedBehavior": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ExpectedBehavior",
-            "rid": "ri.Evidence.expectedBehavior",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "findingId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "FindingId",
-            "rid": "ri.Evidence.findingId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1443,48 +1609,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isReproducible": {
+          "isVerified": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsReproducible",
-            "rid": "ri.Evidence.isReproducible",
+            "displayName": "IsVerified",
+            "rid": "ri.Evidence.isVerified",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "observedBehavior": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ObservedBehavior",
-            "rid": "ri.Evidence.observedBehavior",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Evidence.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "reproductionSteps": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ReproductionSteps",
-            "rid": "ri.Evidence.reproductionSteps",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "sourceFindingId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "SourceFindingId",
-            "rid": "ri.Evidence.sourceFindingId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Evidence.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1518,14 +1672,14 @@
         },
         "rid": "ri.Evidence",
         "status": "ACTIVE",
-        "titleProperty": "evidenceId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "Finding": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1534,46 +1688,39 @@
       },
       "linkTypes": [
         {
+          "apiName": "intakeBatch",
+          "cardinality": "ONE",
+          "displayName": "intakeBatch",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.IntakeBatch.contains-finding.Finding",
+          "objectTypeApiName": "IntakeBatch",
+          "status": "ACTIVE"
+        },
+        {
           "apiName": "evidenceRecords",
-          "cardinality": "MANY",
+          "cardinality": "ONE",
           "displayName": "evidenceRecords",
-          "linkTypeRid": "ri.Finding.finding-has-evidence.Evidence",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.Evidence.supports-finding.Finding",
           "objectTypeApiName": "Evidence",
           "status": "ACTIVE"
         },
         {
           "apiName": "triageDecisions",
-          "cardinality": "MANY",
+          "cardinality": "ONE",
           "displayName": "triageDecisions",
-          "linkTypeRid": "ri.Finding.finding-has-decision.TriageDecision",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.TriageDecision.resolves-finding.Finding",
           "objectTypeApiName": "TriageDecision",
           "status": "ACTIVE"
         },
         {
-          "apiName": "parentBatch",
+          "apiName": "dedupeRecords",
           "cardinality": "ONE",
-          "displayName": "parentBatch",
-          "foreignKeyPropertyApiName": "batchId",
-          "linkTypeRid": "ri.IntakeBatch.intake-batch-contains-finding.Finding",
-          "objectTypeApiName": "IntakeBatch",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "parentDedupeRecord",
-          "cardinality": "ONE",
-          "displayName": "parentDedupeRecord",
-          "foreignKeyPropertyApiName": "dedupeId",
-          "linkTypeRid": "ri.DedupeRecord.dedupe-links-findings.Finding",
+          "displayName": "dedupeRecords",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.DedupeRecord.flags-duplicate.Finding",
           "objectTypeApiName": "DedupeRecord",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "parentCreditRecord",
-          "cardinality": "ONE",
-          "displayName": "parentCreditRecord",
-          "foreignKeyPropertyApiName": "creditId",
-          "linkTypeRid": "ri.CreditRecord.credit-for-finding.Finding",
-          "objectTypeApiName": "CreditRecord",
           "status": "ACTIVE"
         }
       ],
@@ -1581,34 +1728,22 @@
         "aliases": [],
         "apiName": "Finding",
         "datasources": [],
-        "description": "A submitted bug report or claim awaiting triage classification.",
-        "displayName": "Finding (検分対象)",
+        "description": "An individual bug report or claim submitted for triage, which may be a genuine defect or an unverified assertion.",
+        "displayName": "Finding",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "findingId",
+        "primaryKey": "entityId",
         "properties": {
-          "batchId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "BatchId",
-            "rid": "ri.Finding.batchId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "body": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "Body",
-            "rid": "ri.Finding.body",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Finding.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1627,24 +1762,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "creditId": {
+          "description": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CreditId",
-            "rid": "ri.Finding.creditId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "dedupeId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "DedupeId",
-            "rid": "ri.Finding.dedupeId",
+            "displayName": "Description",
+            "rid": "ri.Finding.description",
             "status": {
               "type": "active"
             },
@@ -1663,24 +1786,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "executionMode": {
+          "entityId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ExecutionMode",
-            "rid": "ri.Finding.executionMode",
+            "displayName": "EntityId",
+            "rid": "ri.Finding.entityId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "findingId": {
+          "executionMode": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "FindingId",
-            "rid": "ri.Finding.findingId",
+            "displayName": "ExecutionMode",
+            "rid": "ri.Finding.executionMode",
             "status": {
               "type": "active"
             },
@@ -1699,24 +1822,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "reporterType": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ReporterType",
-            "rid": "ri.Finding.reporterType",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Finding.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "severityGuess": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SeverityGuess",
-            "rid": "ri.Finding.severityGuess",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Finding.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "reproducibilityScore": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "ReproducibilityScore",
+            "rid": "ri.Finding.reproducibilityScore",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "severity": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Severity",
+            "rid": "ri.Finding.severity",
             "status": {
               "type": "active"
             },
@@ -1774,14 +1921,14 @@
         },
         "rid": "ri.Finding",
         "status": "ACTIVE",
-        "titleProperty": "findingId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "IntakeBatch": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1790,11 +1937,29 @@
       },
       "linkTypes": [
         {
-          "apiName": "batchFindings",
+          "apiName": "findings",
           "cardinality": "MANY",
-          "displayName": "batchFindings",
-          "linkTypeRid": "ri.IntakeBatch.intake-batch-contains-finding.Finding",
+          "displayName": "findings",
+          "linkTypeRid": "ri.IntakeBatch.contains-finding.Finding",
           "objectTypeApiName": "Finding",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.kenbun-bug-triage-to-repository-anchor.IntakeBatch",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.kenbun-bug-triage-to-canonical-parent.IntakeBatch",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1802,34 +1967,22 @@
         "aliases": [],
         "apiName": "IntakeBatch",
         "datasources": [],
-        "description": "A batch of findings submitted together for triage processing, tracking per-verdict counts.",
-        "displayName": "Intake Batch (受理バッチ)",
+        "description": "A batch of bug reports submitted by human or AI reporters awaiting triage classification.",
+        "displayName": "Intake Batch",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "batchId",
+        "primaryKey": "entityId",
         "properties": {
-          "admittedCount": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "AdmittedCount",
-            "rid": "ri.IntakeBatch.admittedCount",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "batchId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "BatchId",
-            "rid": "ri.IntakeBatch.batchId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.IntakeBatch.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1854,6 +2007,18 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.IntakeBatch.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.IntakeBatch.entityId",
             "status": {
               "type": "active"
             },
@@ -1896,36 +2061,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "processedAt": {
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.IntakeBatch.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "reporterType": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ReporterType",
+            "rid": "ri.IntakeBatch.reporterType",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.IntakeBatch.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sourceSystem": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SourceSystem",
+            "rid": "ri.IntakeBatch.sourceSystem",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "submittedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "ProcessedAt",
-            "rid": "ri.IntakeBatch.processedAt",
+            "displayName": "SubmittedAt",
+            "rid": "ri.IntakeBatch.submittedAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "rejectedCount": {
+          "totalFindings": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "RejectedCount",
-            "rid": "ri.IntakeBatch.rejectedCount",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "undecidableCount": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "UndecidableCount",
-            "rid": "ri.IntakeBatch.undecidableCount",
+            "displayName": "TotalFindings",
+            "rid": "ri.IntakeBatch.totalFindings",
             "status": {
               "type": "active"
             },
@@ -1959,14 +2160,14 @@
         },
         "rid": "ri.IntakeBatch",
         "status": "ACTIVE",
-        "titleProperty": "batchId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "TriageDecision": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1975,12 +2176,19 @@
       },
       "linkTypes": [
         {
-          "apiName": "parentFinding",
-          "cardinality": "ONE",
-          "displayName": "parentFinding",
-          "foreignKeyPropertyApiName": "findingId",
-          "linkTypeRid": "ri.Finding.finding-has-decision.TriageDecision",
+          "apiName": "resolvedFindings",
+          "cardinality": "MANY",
+          "displayName": "resolvedFindings",
+          "linkTypeRid": "ri.TriageDecision.resolves-finding.Finding",
           "objectTypeApiName": "Finding",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "creditRecords",
+          "cardinality": "MANY",
+          "displayName": "creditRecords",
+          "linkTypeRid": "ri.TriageDecision.awards-credit.CreditRecord",
+          "objectTypeApiName": "CreditRecord",
           "status": "ACTIVE"
         }
       ],
@@ -1989,21 +2197,21 @@
         "apiName": "TriageDecision",
         "datasources": [],
         "description": "The three-valued classification outcome for a finding: admitted, rejected, or undecidable.",
-        "displayName": "Triage Decision (判定)",
+        "displayName": "Triage Decision",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "decisionId",
+        "primaryKey": "entityId",
         "properties": {
-          "confidence": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "Confidence",
-            "rid": "ri.TriageDecision.confidence",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.TriageDecision.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -2034,24 +2242,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "decisionId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "DecisionId",
-            "rid": "ri.TriageDecision.decisionId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "egressPermitted": {
             "dataType": {
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
             "rid": "ri.TriageDecision.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.TriageDecision.entityId",
             "status": {
               "type": "active"
             },
@@ -2070,18 +2278,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "findingId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "FindingId",
-            "rid": "ri.TriageDecision.findingId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -2094,12 +2290,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.TriageDecision.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "rationale": {
             "dataType": {
               "type": "string"
             },
             "displayName": "Rationale",
             "rid": "ri.TriageDecision.rationale",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.TriageDecision.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2145,57 +2365,179 @@
         },
         "rid": "ri.TriageDecision",
         "status": "ACTIVE",
-        "titleProperty": "decisionId"
+        "titleProperty": "entityId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "kenbunBugTriageGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "kenbunBugTriageGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.kenbun-bug-triage-to-repository-anchor.IntakeBatch",
+          "objectTypeApiName": "IntakeBatch",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "kenbunBugTriageDomainItems",
+          "cardinality": "MANY",
+          "displayName": "kenbunBugTriageDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.kenbun-bug-triage-to-canonical-parent.IntakeBatch",
+          "objectTypeApiName": "IntakeBatch",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
       },
       "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiKenbun",
-    "description": "Ontology for the kenbun (検分) bug-report triage runtime that classifies human and AI-submitted findings as admitted, rejected, or undecidable based on evidence sufficiency.",
-    "displayName": "Kenbun Triage Ontology",
+    "description": "A three-valued decision runtime ontology that classifies human and AI-submitted bug reports as admitted, rejected, or undecidable based on evidence sufficiency.",
+    "displayName": "Kenbun (検分) Bug Report Triage Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-kenbun-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { Finding } from './Finding.js';
+import type { TriageDecision } from './TriageDecision.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,23 +17,32 @@ import type {
 
 export namespace CreditRecord {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'creditAmount'
-    | 'creditId'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
-    | 'findingId'
     | 'governanceStatus'
+    | 'isRevoked'
     | 'issuedAt'
-    | 'reporterType'
+    | 'ontologyVerificationState'
+    | 'reporterId'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly creditedFindings: Finding.ObjectSet;
+    readonly triageDecisions: $SingleLinkAccessor<TriageDecision>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -45,13 +54,7 @@ export namespace CreditRecord {
      *
      *   display name: 'CreditAmount'
      */
-    readonly creditAmount: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CreditId'
-     */
-    readonly creditId: $PropType['string'];
+    readonly creditAmount: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -61,15 +64,15 @@ export namespace CreditRecord {
     /**
      *   property status: active
      *
-     *   display name: 'ExecutionMode'
+     *   display name: 'EntityId'
      */
-    readonly executionMode: $PropType['string'] | undefined;
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'FindingId'
+     *   display name: 'ExecutionMode'
      */
-    readonly findingId: $PropType['string'] | undefined;
+    readonly executionMode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -79,15 +82,33 @@ export namespace CreditRecord {
     /**
      *   property status: active
      *
+     *   display name: 'IsRevoked'
+     */
+    readonly isRevoked: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'IssuedAt'
      */
     readonly issuedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReporterType'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly reporterType: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ReporterId'
+     */
+    readonly reporterId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -121,17 +142,17 @@ export interface CreditRecord extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'CreditRecord';
-  primaryKeyApiName: 'creditId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: CreditRecord.ObjectSet;
     props: CreditRecord.Props;
     linksType: CreditRecord.Links;
     strictProps: CreditRecord.StrictProps;
-    requiredProps: 'creditId';
+    requiredProps: 'entityId';
     apiName: 'CreditRecord';
-    description: 'Record of credit or reward issued to a reporter for a finding that was admitted.';
-    displayName: 'Credit Record (報奨記録)';
+    description: 'A record of reward or credit issued to a reporter whose finding was admitted through triage.';
+    displayName: 'Credit Record';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -139,18 +160,24 @@ export interface CreditRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      creditedFindings: $ObjectMetadata.Link<Finding, true>;
+      triageDecisions: $ObjectMetadata.Link<TriageDecision, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'creditId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -162,13 +189,7 @@ export interface CreditRecord extends $ObjectTypeDefinition {
        *
        *   display name: 'CreditAmount'
        */
-      creditAmount: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CreditId'
-       */
-      creditId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      creditAmount: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -178,15 +199,15 @@ export interface CreditRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ExecutionMode'
+       *   display name: 'EntityId'
        */
-      executionMode: $PropertyDef<'string', 'nullable', 'single'>;
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'FindingId'
+       *   display name: 'ExecutionMode'
        */
-      findingId: $PropertyDef<'string', 'nullable', 'single'>;
+      executionMode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,15 +217,33 @@ export interface CreditRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'IsRevoked'
+       */
+      isRevoked: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'IssuedAt'
        */
       issuedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReporterType'
+       *   display name: 'OntologyVerificationState'
        */
-      reporterType: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ReporterId'
+       */
+      reporterId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -220,7 +259,7 @@ export interface CreditRecord extends $ObjectTypeDefinition {
     };
     rid: 'ri.CreditRecord';
     status: 'ACTIVE';
-    titleProperty: 'creditId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -230,7 +269,7 @@ export const CreditRecord = {
   type: 'object',
   apiName: 'CreditRecord',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'creditId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.CreditRecord',

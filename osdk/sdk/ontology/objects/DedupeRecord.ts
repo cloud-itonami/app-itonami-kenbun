@@ -17,36 +17,39 @@ import type {
 
 export namespace DedupeRecord {
   export type PropertyKeys =
-    | 'candidateFindingId'
     | 'canonicalFindingId'
+    | 'canonicalTargetId'
     | 'checkedAt'
     | 'createdAt'
-    | 'dedupeId'
+    | 'duplicateFindingId'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isDuplicate'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'similarityScore'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly linkedFindings: Finding.ObjectSet;
+    readonly flaggedFindings: Finding.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CandidateFindingId'
-     */
-    readonly candidateFindingId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'CanonicalFindingId'
      */
     readonly canonicalFindingId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -62,15 +65,21 @@ export namespace DedupeRecord {
     /**
      *   property status: active
      *
-     *   display name: 'DedupeId'
+     *   display name: 'DuplicateFindingId'
      */
-    readonly dedupeId: $PropType['string'];
+    readonly duplicateFindingId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -89,6 +98,18 @@ export namespace DedupeRecord {
      *   display name: 'IsDuplicate'
      */
     readonly isDuplicate: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -128,17 +149,17 @@ export interface DedupeRecord extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'DedupeRecord';
-  primaryKeyApiName: 'dedupeId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: DedupeRecord.ObjectSet;
     props: DedupeRecord.Props;
     linksType: DedupeRecord.Links;
     strictProps: DedupeRecord.StrictProps;
-    requiredProps: 'dedupeId';
+    requiredProps: 'entityId';
     apiName: 'DedupeRecord';
-    description: 'Record tracking whether a finding has been identified as a duplicate of a prior finding.';
-    displayName: 'Dedupe Record (重複排除記録)';
+    description: 'A record tracking whether a finding has been identified as a duplicate of another finding.';
+    displayName: 'Deduplication Record';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,30 +167,30 @@ export interface DedupeRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      linkedFindings: $ObjectMetadata.Link<Finding, true>;
+      flaggedFindings: $ObjectMetadata.Link<Finding, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'dedupeId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
-      /**
-       *   property status: active
-       *
-       *   display name: 'CandidateFindingId'
-       */
-      candidateFindingId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CanonicalFindingId'
        */
       canonicalFindingId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,15 +206,21 @@ export interface DedupeRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DedupeId'
+       *   display name: 'DuplicateFindingId'
        */
-      dedupeId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      duplicateFindingId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,6 +242,18 @@ export interface DedupeRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'SimilarityScore'
        */
       similarityScore: $PropertyDef<'double', 'nullable', 'single'>;
@@ -233,7 +272,7 @@ export interface DedupeRecord extends $ObjectTypeDefinition {
     };
     rid: 'ri.DedupeRecord';
     status: 'ACTIVE';
-    titleProperty: 'dedupeId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -243,7 +282,7 @@ export const DedupeRecord = {
   type: 'object',
   apiName: 'DedupeRecord',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'dedupeId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.DedupeRecord',
